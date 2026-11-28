@@ -18,15 +18,32 @@ html {
 body {
   background-color: #050505;
   color: #F0F0F0;
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
   line-height: 1.6;
   min-height: 100vh;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+}
+
+/* Keep Arabic/Kurdish glyphs cleanly connected across headings, pills, and badges */
+[dir="rtl"] *:not([dir="ltr"]) {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] .font-mono:not([dir="ltr"]) {
+  font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
 }
 
 /* ─── Selection ──────────────────────────────────────────────── */
 ::selection {
   background-color: #6366F133;
   color: #F0F0F0;
+}
+html.light ::selection {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #0f172a;
 }
 
 /* ─── Scrollbar ──────────────────────────────────────────────── */
@@ -103,6 +120,239 @@ html.lenis, html.lenis body {
 
 .animate-glow-pulse {
   animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ─── Apple-Grade Light Mode Theme (html.light) ──────────────── */
+html.light body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Base dark surfaces -> crisp daylight surfaces */
+html.light .bg-\[\#050505\],
+html.light .bg-\[\#080808\],
+html.light .bg-background,
+html.light .bg-surface {
+  background-color: #f8fafc !important;
+  color: #0f172a;
+}
+
+/* Title cover slides (keep inner device/photo frames dark!) */
+html.light section > div > div > div > .bg-black,
+html.light .w-screen.bg-black {
+  background-color: #f8fafc !important;
+}
+html.light .w-screen.bg-black > .cover-bg-layer img,
+html.light .w-screen.bg-black > .absolute.inset-0 img {
+  opacity: 0 !important;
+}
+html.light .from-black.via-black\/85.to-black\/75 {
+  background-image: linear-gradient(to top, rgba(248, 250, 252, 0.96) 0%, rgba(255, 255, 255, 0.94) 50%, rgba(248, 250, 252, 0.96) 100%) !important;
+}
+html.light .bg-black\/40.backdrop-blur-\[1px\] {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Navbar unscrolled & scrolled backdrop */
+html.light header.bg-transparent {
+  background-color: rgba(248, 250, 252, 0.8) !important;
+  backdrop-filter: blur(12px);
+}
+html.light .bg-background\/90 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Soft pastel studio slide backgrounds */
+html.light .from-\[\#120a02\],
+html.light .from-\[\#160c02\],
+html.light .from-\[\#170e04\],
+html.light .from-\[\#180a02\] {
+  background-image: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #ffffff 100%) !important;
+}
+html.light .from-\[\#020b1a\],
+html.light .from-\[\#030d1c\],
+html.light .from-\[\#020b18\],
+html.light .from-\[\#030b1a\] {
+  background-image: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #ffffff 100%) !important;
+}
+html.light .from-\[\#160205\] {
+  background-image: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #ffffff 100%) !important;
+}
+html.light .from-\[\#04160d\],
+html.light .from-\[\#04140d\] {
+  background-image: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #ffffff 100%) !important;
+}
+html.light .from-\[\#120822\],
+html.light .from-\[\#120520\] {
+  background-image: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ffffff 100%) !important;
+}
+html.light .from-\[\#04151e\] {
+  background-image: linear-gradient(135deg, #ecfeff 0%, #cffafe 50%, #ffffff 100%) !important;
+}
+html.light .from-\[\#0c0c14\] {
+  background-image: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #ffffff 100%) !important;
+}
+
+/* Cards, badges, inputs & floating bottom pill */
+html.light .bg-card,
+html.light .bg-elevated,
+html.light .bg-\[\#0a0a0e\]\/95,
+html.light .bg-\[\#0e0e14\]\/90,
+html.light .bg-\[\#08080b\]\/98 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.1) !important;
+}
+html.light .bg-emerald-950\/30 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.02\],
+html.light .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+}
+html.light .bg-black\/80.backdrop-blur-2xl,
+html.light .bg-black\/85.backdrop-blur-2xl {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.15) !important;
+}
+html.light .bg-white\/20 {
+  background-color: rgba(15, 23, 42, 0.22) !important;
+}
+html.light .hover\:bg-white\/40:hover {
+  background-color: rgba(15, 23, 42, 0.4) !important;
+}
+
+/* Borders */
+html.light .border-border,
+html.light .border-borderLight,
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/\[0\.08\] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Typography contrast */
+html.light .text-white,
+html.light .text-textPrimary {
+  color: #0f172a !important;
+}
+html.light .text-neutral-200,
+html.light .text-neutral-300,
+html.light .text-neutral-300\/90,
+html.light .text-neutral-300\/80,
+html.light .text-textSecondary {
+  color: #334155 !important;
+}
+html.light .text-neutral-400,
+html.light .text-neutral-500,
+html.light .text-textMuted {
+  color: #64748b !important;
+}
+
+/* Accent subtitles on pastel backgrounds */
+html.light .text-amber-200\/80,
+html.light .text-amber-200 {
+  color: #b45309 !important;
+}
+html.light .text-amber-300 {
+  color: #d97706 !important;
+}
+html.light .text-blue-200\/80,
+html.light .text-blue-200 {
+  color: #1d4ed8 !important;
+}
+html.light .text-orange-200\/80 {
+  color: #c2410c !important;
+}
+html.light .text-emerald-200\/80,
+html.light .text-emerald-200,
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857 !important;
+}
+html.light .hover\:bg-elevated:hover {
+  background-color: #f1f5f9 !important;
+}
+html.light .hover\:text-accent:hover {
+  color: #4f46e5 !important;
+}
+html.light .text-purple-200\/80,
+html.light .text-purple-200,
+html.light .text-purple-300 {
+  color: #6d28d9 !important;
+}
+html.light .text-cyan-200\/80,
+html.light .text-cyan-200,
+html.light .text-cyan-300 {
+  color: #0e7490 !important;
+}
+html.light .text-red-200,
+html.light .text-red-300 {
+  color: #b91c1c !important;
+}
+
+/* Hero ZANA RAJAB headline gradient override for light mode */
+html.light h1 .bg-gradient-to-r.from-white {
+  background-image: linear-gradient(135deg, #0f172a 0%, #3730a3 55%, #4f46e5 100%) !important;
+}
+html.light h2 .from-amber-300.via-neutral-100.to-white {
+  background-image: linear-gradient(to right, #d97706, #b45309, #92400e) !important;
+}
+html.light .text-\[\#25D366\] {
+  color: #15803d !important;
+}
+
+/* About Slide 03 primary CTA (was bg-white text-black) */
+html.light a.bg-white.text-black {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+/* Preserve crisp white text inside solid accent buttons & dark photo/video caption overlays */
+html.light .bg-accent,
+html.light .bg-accent *,
+html.light .bg-red-600,
+html.light .bg-red-600 *,
+html.light .from-red-600,
+html.light .from-red-600 *,
+html.light .from-blue-500,
+html.light .from-blue-500 *,
+html.light .bg-blue-500.text-white,
+html.light .bg-purple-500.text-white,
+html.light .bg-black\/75,
+html.light .bg-black\/75 *,
+html.light .bg-black\/80:not(.backdrop-blur-2xl),
+html.light .bg-black\/80:not(.backdrop-blur-2xl) *,
+html.light .bg-black\/85:not(.backdrop-blur-2xl),
+html.light .bg-black\/85:not(.backdrop-blur-2xl) * {
+  color: #ffffff !important;
+}
+
+/* Restore emerald/purple badge accents inside dark photo overlay cards */
+html.light .bg-black\/75 .text-emerald-400,
+html.light .bg-black\/80:not(.backdrop-blur-2xl) .text-emerald-400 {
+  color: #34d399 !important;
+}
+html.light .bg-black\/80:not(.backdrop-blur-2xl) .text-emerald-300 {
+  color: #6ee7b7 !important;
+}
+html.light .bg-black\/80:not(.backdrop-blur-2xl) .text-purple-300 {
+  color: #d8b4fe !important;
+}
+html.light .bg-black\/80:not(.backdrop-blur-2xl) .text-purple-400 {
+  color: #c084fc !important;
 }
 
 .animate-float-icon {

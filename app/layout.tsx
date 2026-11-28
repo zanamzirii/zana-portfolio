@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Instrument_Serif } from "next/font/google";
+import { Space_Grotesk, Instrument_Serif, Noto_Sans_Arabic } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { LanguageProvider } from "@/components/providers/LanguageProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
 
 // ─── Fonts ────────────────────────────────────────────────────────────────────
@@ -20,6 +22,13 @@ const instrumentSerif = Instrument_Serif({
   weight:  ["400"],
   style:   ["normal", "italic"],
   variable: "--font-serif",
+  display:  "swap",
+});
+
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets:  ["arabic"],
+  weight:   ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-arabic",
   display:  "swap",
 });
 
@@ -98,7 +107,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${instrumentSerif.variable}`}
+      dir="ltr"
+      className={`light ${spaceGrotesk.variable} ${instrumentSerif.variable} ${notoSansArabic.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -108,12 +118,16 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-background font-sans text-textPrimary antialiased">
-        <SmoothScrollProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <Analytics />
-        </SmoothScrollProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <SmoothScrollProvider>
+              <Navbar />
+              <main>{children}</main>
+              <Footer />
+              <Analytics />
+            </SmoothScrollProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

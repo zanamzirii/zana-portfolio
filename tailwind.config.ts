@@ -26,7 +26,7 @@ const config: Config = {
         accentBorder: "#6366F133",
       },
       fontFamily: {
-        sans:  ["var(--font-sans)", "system-ui", "sans-serif"],
+        sans:  ["var(--font-sans)", "var(--font-arabic)", "system-ui", "sans-serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       fontSize: {

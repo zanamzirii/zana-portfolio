@@ -2,11 +2,14 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Github, Linkedin, Instagram } from "lucide-react";
+import { Menu, X, Github, Linkedin, Instagram, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { siteData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { AppleIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { useTheme } from "@/components/providers/ThemeProvider";
+import type { Language } from "@/lib/translations";
 import {
   slideInRight,
   fastTransition,
@@ -81,10 +84,27 @@ function smoothScrollTo(href: string) {
   }
 }
 
+const langOptions: { code: Language; label: string }[] = [
+  { code: "en", label: "EN" },
+  { code: "ku", label: "کوردی" },
+  { code: "ar", label: "عربي" },
+];
+
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const scrolled = useScrolled();
   const active   = useActiveSection();
+  const { lang, setLang, t } = useLanguage();
+  const { isLight, toggleTheme } = useTheme();
+
+  const translatedNavLinks = [
+    { label: t.nav.home,       href: "#home"       },
+    { label: t.nav.projects,   href: "#projects"   },
+    { label: t.nav.creative,   href: "#creative"   },
+    { label: t.nav.experience, href: "#experience" },
+    { label: t.nav.skills,     href: "#skills"     },
+    { label: t.nav.about,      href: "#about"      },
+  ];
 
   // Close mobile menu on resize to desktop
   useEffect(() => {
@@ -136,14 +156,14 @@ export function Navbar() {
 
           {/* Desktop Links */}
           <ul className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => {
+            {translatedNavLinks.map((link) => {
               const isActive = active === link.href.slice(1);
               return (
                 <li key={link.href}>
                   <button
                     onClick={() => handleNavClick(link.href)}
                     className={cn(
-                      "relative px-4 py-2 text-sm font-medium transition-colors duration-200",
+                      "relative px-3.5 py-2 text-sm font-medium transition-colors duration-200",
                       "rounded-md hover:text-textPrimary",
                       isActive ? "text-textPrimary" : "text-textSecondary",
                     )}
@@ -163,28 +183,89 @@ export function Navbar() {
             })}
           </ul>
 
-          {/* Desktop CTA */}
-          <div className="hidden lg:block">
+          {/* Desktop Theme + Language Switcher + CTA */}
+          <div className="hidden lg:flex items-center gap-2.5">
+            <button
+              onClick={toggleTheme}
+              aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+              title={isLight ? "Dark Mode" : "Light Mode"}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-neutral-300 hover:text-white hover:border-white/25 transition-all duration-200"
+            >
+              {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-amber-400" />}
+            </button>
+
+            <div
+              className="inline-flex items-center rounded-lg border border-white/10 bg-white/[0.04] p-0.5 backdrop-blur-md"
+              role="group"
+              aria-label="Language switcher"
+            >
+              {langOptions.map((opt) => (
+                <button
+                  key={opt.code}
+                  onClick={() => setLang(opt.code)}
+                  className={cn(
+                    "px-2.5 py-1 rounded-md text-xs font-semibold transition-all duration-200",
+                    lang === opt.code
+                      ? "bg-accent text-white shadow-sm"
+                      : "text-neutral-400 hover:text-white",
+                  )}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
             <Button
               variant="outline"
               size="sm"
               onClick={() => handleNavClick("#contact")}
               className="hover:border-accent hover:text-accent"
             >
-              Hire Me →
+              {t.nav.hireMe}
             </Button>
           </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-lg text-textSecondary hover:text-textPrimary
-                       hover:bg-elevated transition-colors duration-200"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          {/* Mobile Theme + Language Pill + Hamburger */}
+          <div className="lg:hidden flex items-center gap-1.5">
+            <button
+              onClick={toggleTheme}
+              aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-neutral-300"
+            >
+              {isLight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5 text-amber-400" />}
+            </button>
+
+            <div
+              className="inline-flex items-center rounded-lg border border-white/10 bg-white/[0.04] p-0.5"
+              role="group"
+              aria-label="Language switcher"
+            >
+              {langOptions.map((opt) => (
+                <button
+                  key={opt.code}
+                  onClick={() => setLang(opt.code)}
+                  className={cn(
+                    "px-2 py-1 rounded-md text-[11px] font-semibold transition-all duration-200",
+                    lang === opt.code
+                      ? "bg-accent text-white shadow-sm"
+                      : "text-neutral-400 hover:text-white",
+                  )}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              className="p-2 rounded-lg text-textSecondary hover:text-textPrimary
+                         hover:bg-elevated transition-colors duration-200"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </nav>
       </header>
 
@@ -235,7 +316,7 @@ export function Navbar() {
                 animate="animate"
                 className="flex-1 flex flex-col gap-1.5 px-4 py-6 overflow-y-auto"
               >
-                {navLinks.map((link, idx) => {
+                {translatedNavLinks.map((link, idx) => {
                   const isActive = active === link.href.slice(1);
                   return (
                     <motion.li key={link.href} variants={fadeUp}>
@@ -271,7 +352,7 @@ export function Navbar() {
                   className="w-full shadow-lg shadow-accent/25"
                   onClick={() => handleNavClick("#contact")}
                 >
-                  Hire Me →
+                  {t.nav.hireMe}
                 </Button>
 
                 {/* Branded Glass Social Icon Row (Ayman.krd Luxury Style) */}

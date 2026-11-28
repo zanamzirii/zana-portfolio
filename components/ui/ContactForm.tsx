@@ -7,6 +7,7 @@ import { CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validations";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -20,6 +21,7 @@ const inputBase = [
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const { t } = useLanguage();
 
   const {
     register,
@@ -56,16 +58,16 @@ export function ContactForm() {
           <CheckCircle2 className="h-7 w-7 text-emerald-400" />
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-textPrimary">Message received.</h3>
+          <h3 className="text-lg font-semibold text-textPrimary">{t.contact.form.successTitle}</h3>
           <p className="mt-1.5 text-sm text-textSecondary max-w-xs">
-            I&rsquo;ll get back to you within 24 hours.
+            {t.contact.form.successDesc}
           </p>
         </div>
         <button
           onClick={() => setStatus("idle")}
           className="text-xs text-textMuted hover:text-accent transition-colors mt-2 underline underline-offset-4"
         >
-          Send another message
+          {t.contact.form.sendAnother}
         </button>
       </div>
     );
@@ -90,13 +92,13 @@ export function ContactForm() {
       {/* Name */}
       <div>
         <label htmlFor="name" className="mb-1.5 block text-xs font-medium text-textSecondary">
-          Name <span className="text-accent">*</span>
+          {t.contact.form.name} <span className="text-accent">*</span>
         </label>
         <input
           {...register("name")}
           id="name"
           type="text"
-          placeholder="Your name"
+          placeholder={t.contact.form.namePlaceholder}
           className={cn(inputBase, errors.name && "border-red-500/50 focus:border-red-500 focus:ring-red-500/20")}
         />
         {errors.name && (
@@ -107,13 +109,14 @@ export function ContactForm() {
       {/* Email */}
       <div>
         <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-textSecondary">
-          Email <span className="text-accent">*</span>
+          {t.contact.form.email} <span className="text-accent">*</span>
         </label>
         <input
           {...register("email")}
           id="email"
           type="email"
-          placeholder="your@email.com"
+          dir="ltr"
+          placeholder={t.contact.form.emailPlaceholder}
           className={cn(inputBase, errors.email && "border-red-500/50 focus:border-red-500 focus:ring-red-500/20")}
         />
         {errors.email && (
@@ -124,13 +127,13 @@ export function ContactForm() {
       {/* Subject */}
       <div>
         <label htmlFor="subject" className="mb-1.5 block text-xs font-medium text-textSecondary">
-          Subject
+          {t.contact.form.subject}
         </label>
         <input
           {...register("subject")}
           id="subject"
           type="text"
-          placeholder="What's this about? (optional)"
+          placeholder={t.contact.form.subjectPlaceholder}
           className={inputBase}
         />
       </div>
@@ -138,13 +141,13 @@ export function ContactForm() {
       {/* Message */}
       <div>
         <label htmlFor="message" className="mb-1.5 block text-xs font-medium text-textSecondary">
-          Message <span className="text-accent">*</span>
+          {t.contact.form.message} <span className="text-accent">*</span>
         </label>
         <textarea
           {...register("message")}
           id="message"
           rows={5}
-          placeholder="Tell me about your project, role, or idea..."
+          placeholder={t.contact.form.messagePlaceholder}
           className={cn(
             inputBase,
             "resize-none",
@@ -161,13 +164,7 @@ export function ContactForm() {
         <div className="flex items-center gap-2.5 rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3">
           <AlertCircle className="h-4 w-4 text-red-400 flex-shrink-0" />
           <p className="text-xs text-red-400">
-            Something went wrong. Try emailing me directly at{" "}
-            <a
-              href="mailto:zanarajababdulrahman@gmail.com"
-              className="underline hover:text-red-300"
-            >
-              zanarajababdulrahman@gmail.com
-            </a>
+            {t.contact.form.errorMsg}
           </p>
         </div>
       )}
@@ -180,9 +177,9 @@ export function ContactForm() {
         loading={status === "loading"}
         className="w-full mt-2"
       >
-        {status === "loading" ? "Sending..." : (
+        {status === "loading" ? t.contact.form.sending : (
           <>
-            Send Message
+            {t.contact.form.submit}
             <Send className="h-4 w-4" />
           </>
         )}

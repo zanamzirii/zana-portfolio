@@ -8,13 +8,13 @@ import {
   Linkedin,
   Instagram,
   MapPin,
-  ArrowRight,
   ArrowDown,
   Sparkles,
-  Smartphone,
 } from "lucide-react";
 import { siteData } from "@/lib/data";
 import { AppleIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import {
   fadeUp,
   fadeIn,
@@ -22,16 +22,7 @@ import {
   smoothTransition,
 } from "@/lib/animations";
 
-// ─── Role Cycler from Official CV ─────────────────────────────────────────────
-
-const cvRoles = [
-  "Full-Stack & Mobile Developer",
-  "Team Leader & Operations",
-  "QA & Software Testing Engineer",
-  "Graphic Design & Video Editing",
-];
-
-function RoleCycler({ roles }: { roles: string[] }) {
+function RoleCycler({ roles, isLight }: { roles: string[]; isLight: boolean }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -42,7 +33,7 @@ function RoleCycler({ roles }: { roles: string[] }) {
   }, [roles.length]);
 
   return (
-    <div className="relative h-8 sm:h-9 overflow-hidden w-full flex items-center justify-center lg:justify-start">
+    <div className="relative min-h-[2.25rem] sm:min-h-[2.75rem] overflow-hidden w-full flex items-center justify-center lg:justify-start">
       <AnimatePresence mode="wait">
         <motion.span
           key={index}
@@ -50,10 +41,16 @@ function RoleCycler({ roles }: { roles: string[] }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
-          className="text-lg sm:text-2xl md:text-3xl font-semibold text-amber-300 tracking-tight"
+          className={`text-lg sm:text-xl md:text-2xl font-semibold tracking-tight leading-snug ${
+            isLight ? "text-amber-600" : "text-amber-300"
+          }`}
         >
           {roles[index]}
-          <span className="ml-2 inline-block h-5 sm:h-6 w-0.5 animate-blink bg-amber-400 align-middle" />
+          <span
+            className={`ms-2 inline-block h-5 w-0.5 animate-blink align-middle ${
+              isLight ? "bg-amber-600" : "bg-amber-400"
+            }`}
+          />
         </motion.span>
       </AnimatePresence>
     </div>
@@ -98,6 +95,9 @@ const socials = [
 // ─── Hero Section (Option A: Single Powerful 100vh Full-Screen Showstopper) ──
 
 export function HeroSection() {
+  const { t } = useLanguage();
+  const { isLight } = useTheme();
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -132,8 +132,9 @@ export function HeroSection() {
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(99, 102, 241, 0.12) 0%, #050505 75%)",
+          background: isLight
+            ? "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(99, 102, 241, 0.08) 0%, #f8fafc 75%)"
+            : "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(99, 102, 241, 0.12) 0%, #050505 75%)",
         }}
         aria-hidden="true"
       />
@@ -148,7 +149,7 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           
           {/* Left Column: Headline, Cycling Roles, CV Bio & CTAs */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start order-2 lg:order-1">
             
             {/* Top Luxury Badge */}
             <motion.div
@@ -157,18 +158,18 @@ export function HeroSection() {
               className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-mono text-neutral-300 backdrop-blur-md shadow-sm"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>PORTFOLIO 2026 · COMPUTER SCIENCE BSc</span>
+              <span>{t.hero.badge}</span>
             </motion.div>
 
             {/* Giant Name Headline */}
             <motion.h1
               variants={fadeUp}
               transition={{ ...smoothTransition, delay: 0.06 }}
-              className="mb-3 text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight text-white leading-[1.05]"
+              className="mb-3 text-3xl sm:text-5xl md:text-[3.35rem] xl:text-[4.1rem] font-extrabold tracking-tight text-white leading-[1.15]"
             >
-              I AM{" "}
+              {t.hero.iAm}{" "}
               <span className="bg-gradient-to-r from-white via-neutral-100 to-neutral-400 bg-clip-text text-transparent">
-                ZANA RAJAB
+                {t.hero.name}
               </span>
             </motion.h1>
 
@@ -178,17 +179,16 @@ export function HeroSection() {
               transition={{ ...smoothTransition, delay: 0.12 }}
               className="mb-4 w-full"
             >
-              <RoleCycler roles={cvRoles} />
+              <RoleCycler roles={t.hero.roles} isLight={isLight} />
             </motion.div>
 
             {/* Official CV Professional Profile Bio */}
             <motion.p
               variants={fadeUp}
               transition={{ ...smoothTransition, delay: 0.18 }}
-              className="mb-6 max-w-xl text-sm sm:text-base text-neutral-300/90 leading-relaxed font-normal"
+              className="mb-6 max-w-xl text-[15px] sm:text-base lg:text-[17px] text-neutral-300/90 leading-[1.7] font-normal"
             >
-              Full-Stack &amp; Mobile Application Developer and Computer Science graduate from Duhok, Kurdistan Region, Iraq.
-              Engineered, designed, and deployed Crown Barber across iOS, Android, and Web, alongside interactive digital solutions and governorate-scale field team leadership.
+              {t.hero.bio}
             </motion.p>
 
             {/* Location & Availability Pill */}
@@ -198,11 +198,11 @@ export function HeroSection() {
               className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-neutral-300 backdrop-blur-md"
             >
               <MapPin className="h-3.5 w-3.5 text-accent" />
-              <span>Duhok, Kurdistan Region, Iraq</span>
+              <span>{t.hero.location}</span>
               <span className="text-neutral-600">•</span>
               <span className="text-emerald-400 font-medium flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
-                Available for High-Impact Roles
+                {t.hero.available}
               </span>
             </motion.div>
 
@@ -210,7 +210,7 @@ export function HeroSection() {
             <motion.div
               variants={fadeUp}
               transition={{ ...smoothTransition, delay: 0.26 }}
-              className="mb-8 flex items-center gap-2.5 sm:gap-3 flex-wrap justify-center lg:justify-start"
+              className="flex items-center gap-2.5 sm:gap-3 flex-wrap justify-center lg:justify-start"
             >
               {socials.map(({ label, href, Icon, hoverBg }) => (
                 <a
@@ -225,32 +225,6 @@ export function HeroSection() {
                   <Icon className="h-5 w-5 transition-colors" />
                 </a>
               ))}
-            </motion.div>
-
-            {/* Direct Action CTAs */}
-            <motion.div
-              variants={fadeUp}
-              transition={{ ...smoothTransition, delay: 0.3 }}
-              className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center lg:justify-start"
-            >
-              <button
-                onClick={() => scrollToSection("projects")}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-black transition-all duration-200 hover:bg-neutral-200 hover:scale-[1.02] shadow-xl shadow-white/10"
-              >
-                <Smartphone className="h-4 w-4 text-black" />
-                <span>Explore Projects</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-
-              <a
-                href={siteData.links.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3 text-sm font-semibold text-neutral-200 hover:bg-white/10 hover:border-white/30 transition-all duration-200 shadow-sm"
-              >
-                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                <span>WhatsApp Directly</span>
-              </a>
             </motion.div>
           </div>
 
@@ -290,8 +264,8 @@ export function HeroSection() {
                   {/* Floating Verified Badge */}
                   <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/15 bg-black/75 backdrop-blur-md px-3.5 py-2.5 flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-bold text-white">Zana Rajab</p>
-                      <p className="text-[10px] text-neutral-400">Software Engineer &amp; Team Lead</p>
+                      <p className="text-xs font-bold text-white">{t.about.story.cardTitle}</p>
+                      <p className="text-[10px] text-neutral-400">{t.hero.cardRole}</p>
                     </div>
                     <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400 animate-pulse" />
                   </div>
@@ -314,7 +288,7 @@ export function HeroSection() {
       >
         <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-500 group-hover:text-accent transition-colors flex items-center gap-1">
           <Sparkles className="h-3 w-3 text-accent" />
-          Scroll to Projects
+          {t.hero.scrollToProjects}
         </span>
         <motion.div
           animate={{ y: [0, 5, 0] }}

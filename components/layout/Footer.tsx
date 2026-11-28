@@ -1,6 +1,9 @@
+"use client";
+
 import { Github, Linkedin, Instagram } from "lucide-react";
 import { siteData } from "@/lib/data";
 import { AppleIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const socialLinks = [
   {
@@ -32,6 +35,7 @@ const socialLinks = [
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="border-t border-border bg-surface">
@@ -43,7 +47,7 @@ export function Footer() {
               {siteData.personal.initials}
             </span>
             <span className="text-sm text-textSecondary">
-              Designed &amp; built by{" "}
+              {t.footer.builtBy}{" "}
               <span className="text-textPrimary font-medium">
                 {siteData.personal.name}
               </span>
@@ -68,8 +72,8 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <p className="mt-6 text-center text-xs text-textMuted sm:text-right">
-          © {year} {siteData.personal.name} · All rights reserved
+        <p className="mt-6 text-center text-xs text-textMuted sm:text-end">
+          © {year} {siteData.personal.name} · {t.footer.rights}
         </p>
       </div>
     </footer>

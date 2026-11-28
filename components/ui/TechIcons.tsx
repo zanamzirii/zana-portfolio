@@ -172,6 +172,205 @@ export function PhotoshopIcon({ className = "h-5 w-5" }: IconProps) {
   );
 }
 
+export function InDesignIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <rect width="24" height="24" rx="5" fill="#2D0014" stroke="#FF3366" strokeWidth="1.8" />
+      <text
+        x="12"
+        y="16.5"
+        fill="#FF3366"
+        fontSize="11"
+        fontWeight="900"
+        fontFamily="system-ui, -apple-system, 'SF Pro Display', sans-serif"
+        textAnchor="middle"
+      >
+        Id
+      </text>
+    </svg>
+  );
+}
+
+export function CanvaIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="canva-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#00C4CC" />
+          <stop offset="100%" stopColor="#7D2AE8" />
+        </linearGradient>
+      </defs>
+      <rect width="24" height="24" rx="5" fill="url(#canva-grad)" />
+      <path
+        d="M13.2 6.5c-3.6 0-6.2 2.6-6.2 5.9 0 3.3 2.6 5.8 6.2 5.8 2.3 0 3.8-.9 4.7-2.1.2-.3.1-.7-.2-.9-.3-.2-.7-.1-.9.2-.7 1-1.9 1.6-3.6 1.6-2.8 0-4.8-1.9-4.8-4.6s2-4.7 4.8-4.7c1.7 0 2.9.7 3.6 1.6.2.3.6.4.9.2.3-.2.4-.6.2-.9-.9-1.2-2.4-2.1-4.7-2.1z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function DaVinciResolveIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <rect width="24" height="24" rx="5" fill="#0c0d14" stroke="rgba(255,255,255,0.18)" strokeWidth="1.2" />
+      <g transform="translate(12, 12)">
+        {/* DaVinci RGB Iris Petals */}
+        <path
+          d="M0,-7.5 C2.4,-7.5 4.2,-3.8 3.2,-0.8 C2.2,-1.6 0.9,-2.2 0,-2.2 C-0.9,-2.2 -2.2,-1.6 -3.2,-0.8 C-4.2,-3.8 -2.4,-7.5 0,-7.5 Z"
+          fill="#FF3B30"
+        />
+        <path
+          d="M0,-7.5 C2.4,-7.5 4.2,-3.8 3.2,-0.8 C2.2,-1.6 0.9,-2.2 0,-2.2 C-0.9,-2.2 -2.2,-1.6 -3.2,-0.8 C-4.2,-3.8 -2.4,-7.5 0,-7.5 Z"
+          fill="#007AFF"
+          transform="rotate(120)"
+        />
+        <path
+          d="M0,-7.5 C2.4,-7.5 4.2,-3.8 3.2,-0.8 C2.2,-1.6 0.9,-2.2 0,-2.2 C-0.9,-2.2 -2.2,-1.6 -3.2,-0.8 C-4.2,-3.8 -2.4,-7.5 0,-7.5 Z"
+          fill="#34C759"
+          transform="rotate(240)"
+        />
+        <circle cx="0" cy="0" r="1.6" fill="#FFFFFF" />
+      </g>
+    </svg>
+  );
+}
+
+export function RunwayIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <rect width="24" height="24" rx="5" fill="#000000" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+      <path
+        d="M6.5 5.5h5.2c2.8 0 4.8 1.6 4.8 4.1 0 1.9-1.2 3.3-3 3.9l3.5 5H14l-3-4.5H9.5v4.5H6.5V5.5zm3 6h2.2c1.2 0 2-.7 2-1.8s-.8-1.8-2-1.8H9.5v3.6z"
+        fill="#FFFFFF"
+      />
+      <circle cx="17.5" cy="6.5" r="1.6" fill="#10B981" />
+    </svg>
+  );
+}
+
+export function GoogleFlowIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <rect width="24" height="24" rx="5" fill="#131316" stroke="rgba(255,255,255,0.18)" strokeWidth="1.2" />
+      {/* Google 4-Color G */}
+      <path
+        d="M15.2 12.2h-3.2v2h1.9c-.2.8-.7 1.5-1.7 1.7v1.4h1.7c1-.9 1.6-2.3 1.6-4.1 0-.4 0-.7-.3-1z"
+        fill="#4285F4"
+      />
+      <path
+        d="M12 17.3c1.4 0 2.5-.5 3.4-1.3l-1.7-1.4c-.5.3-1 .5-1.7.5-1.3 0-2.4-.8-2.8-2H7.5v1.4c.8 1.6 2.5 2.8 4.5 2.8z"
+        fill="#34A853"
+      />
+      <path
+        d="M9.2 13.1c-.1-.3-.2-.6-.2-.9 0-.3.1-.6.2-.9V9.9H7.5c-.4.7-.6 1.5-.6 2.3s.2 1.6.6 2.3l1.7-1.4z"
+        fill="#FBBC05"
+      />
+      <path
+        d="M12 8.3c.8 0 1.5.3 2 .8l1.5-1.5C14.6 6.8 13.4 6.3 12 6.3c-2 0-3.7 1.2-4.5 2.8l1.7 1.4c.4-1.2 1.5-2.2 2.8-2.2z"
+        fill="#EA4335"
+      />
+      {/* Flow AI Sparkle */}
+      <path
+        d="M17.5 4.5c.2 1.1 1 1.9 2.1 2.1-1.1.2-1.9 1-2.1 2.1-.2-1.1-1-1.9-2.1-2.1 1.1-.2 1.9-1 2.1-2.1z"
+        fill="#4285F4"
+      />
+    </svg>
+  );
+}
+
+export function ExcelIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      {/* Real Microsoft Excel layered green tiles + X badge */}
+      <path d="M14.5 3H21a1 1 0 0 1 1 1v4.5h-7.5V3z" fill="#33C481" />
+      <path d="M14.5 8.5H22v7h-7.5v-7z" fill="#21A366" />
+      <path d="M14.5 15.5H22V20a1 1 0 0 1-1 1h-6.5v-5.5z" fill="#107C41" />
+      <path d="M8.5 3h6v5.5h-6V3z" fill="#21A366" />
+      <path d="M8.5 8.5h6v7h-6v-7z" fill="#107C41" />
+      <path d="M8.5 15.5h6V21h-6v-5.5z" fill="#185C37" />
+      <rect x="2" y="6" width="12" height="12" rx="2" fill="#185C37" />
+      <path
+        d="M5.1 9.1h1.7l1.3 2.1 1.3-2.1h1.6L9 12l2.1 2.9H9.4l-1.3-2.1-1.3 2.1H5.1L7.2 12 5.1 9.1z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function GoogleSheetsIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      {/* Real Google Sheets folded document + table grid */}
+      <path
+        d="M6 2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"
+        fill="#0F9D58"
+      />
+      <path d="M14.5 2v5.5H20L14.5 2z" fill="#87CEAC" />
+      <path
+        d="M7.5 11.5h9v7h-9v-7zm1.3 1.3v1.6h2.6v-1.6H8.8zm3.8 0v1.6h2.6v-1.6h-2.6zm-3.8 2.8v1.6h2.6v-1.6H8.8zm3.8 0v1.6h2.6v-1.6h-2.6z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function GoogleMapsIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      {/* Real Google Maps full-bleed pin */}
+      <path
+        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+        fill="#EA4335"
+      />
+      <path
+        d="M12 2v7l6.06 3.5C18.66 11.4 19 10.23 19 9c0-3.87-3.13-7-7-7z"
+        fill="#4285F4"
+      />
+      <path
+        d="M12 9L6.94 14.5C8.72 17.85 12 22 12 22s4.18-4.62 6.06-9.5L12 9z"
+        fill="#34A853"
+      />
+      <path
+        d="M5 9c0 2.02.86 4.1 1.94 5.5L12 9H5z"
+        fill="#FBBC05"
+      />
+      <circle cx="12" cy="9" r="3" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+export function GoogleEarthIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      {/* Official Google Earth logo (white globe base + authentic Google Blue swirling bands) */}
+      <circle cx="12" cy="12" r="11.5" fill="#FFFFFF" />
+      <path
+        d="M12 0c-1.326 0-2.597.22-3.787.613c4.94-1.243 8.575 1.72 11.096 5.606c1.725 2.695 2.813 2.83 4.207 2.412A11.956 11.956 0 0 0 12 0M7.658 2.156c-1.644.019-3.295.775-4.931 2.207A11.97 11.97 0 0 0 0 12c.184-2.823 2.163-5.128 4.87-5.07c2.104.044 4.648 1.518 7.13 5.289c4.87 7.468 10.917 5.483 11.863 1.51c.081-.566.137-1.14.137-1.729c0-.176-.02-.347-.027-.521c-1.645 1.725-4.899 2.35-8.264-2.97c-2.59-4.363-5.31-6.383-8.05-6.353zM3.33 13.236c-1.675.13-2.657 1.804-2.242 3.756A11.96 11.96 0 0 0 12 24c4.215 0 7.898-2.149 10.037-5.412v-.043c-2.836 3.49-8.946 4.255-13.855-2.182c-1.814-2.386-3.544-3.228-4.852-3.127"
+        fill="#1A73E8"
+      />
+    </svg>
+  );
+}
+
+export function GoogleFormsIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      {/* Authentic Google Forms purple folded document + radio list */}
+      <path
+        d="M6 2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"
+        fill="#7248B9"
+      />
+      <path d="M14.5 2v5.5H20L14.5 2z" fill="#C4B5FD" />
+      <circle cx="8.5" cy="12" r="1" fill="#FFFFFF" />
+      <rect x="10.8" y="11.2" width="5.7" height="1.6" rx="0.8" fill="#FFFFFF" />
+      <circle cx="8.5" cy="15.2" r="1" fill="#FFFFFF" />
+      <rect x="10.8" y="14.4" width="5.7" height="1.6" rx="0.8" fill="#FFFFFF" />
+      <circle cx="8.5" cy="18.4" r="1" fill="#FFFFFF" />
+      <rect x="10.8" y="17.6" width="5.7" height="1.6" rx="0.8" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
 export function GitIcon({ className = "h-5 w-5" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
@@ -227,7 +426,7 @@ export function PostmanIcon({ className = "h-5 w-5" }: IconProps) {
 
 export function CapCutIcon({ className = "h-5 w-5" }: IconProps) {
   return (
-    <svg viewBox="0 0 25 24" className={className} aria-hidden="true" fill="#FFFFFF">
+    <svg viewBox="0 0 25 24" className={className} aria-hidden="true" fill="currentColor">
       <path
         fillRule="evenodd"
         d="M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z"

@@ -7,15 +7,18 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Initialize Lenis smooth scroll engine
+    if (typeof window === "undefined") return;
+    // Let mobile touchscreens use native 60/120Hz hardware scrolling with zero JS overhead
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    // Initialize Lenis smooth scroll engine for desktop wheel/trackpad
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 0.95,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 1,
-      touchMultiplier: 1.5,
     });
     lenisRef.current = lenis;
 

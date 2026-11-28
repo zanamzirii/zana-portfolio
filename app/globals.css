@@ -10,7 +10,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -357,4 +356,20 @@ html.light .bg-black\/80:not(.backdrop-blur-2xl) .text-purple-400 {
 
 .animate-float-icon {
   animation: floatIcon 3.5s ease-in-out infinite;
+}
+
+@media (max-width: 1023px) {
+  /* Lighter composited blur on mobile GPUs so pinned horizontal scroll stays silky smooth */
+  .blur-3xl {
+    filter: blur(28px) !important;
+  }
+  .backdrop-blur-2xl,
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  .backdrop-blur-md {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }

@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { Instagram, Linkedin, Navigation } from "lucide-react";
 import {
   ExcelIcon,
@@ -13,98 +12,31 @@ import { siteData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { SectionCoverSlide } from "@/components/ui/SectionCoverSlide";
+import { useHorizontalTrack } from "@/lib/useHorizontalTrack";
 
 export function ExperienceSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [activeSlide, setActiveSlide] = useState(1);
   const totalSlides = 4; // Slide 01: Title Cover | Slide 02: Runaki | Slide 03: Library | Slide 04: Freelance & ViraStack
   const { t, dir } = useLanguage();
   const isRtl = dir === "rtl";
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 95,
-    damping: 24,
-    restDelta: 0.001,
-  });
-
-  // 4 slides at 100vw each -> LTR: 0vw to -300vw | RTL: -300vw to 0vw
-  const x = useTransform(
+  const {
+    containerRef,
+    activeSlide,
     smoothProgress,
-    [0, 1],
-    isRtl ? ["-300vw", "0vw"] : ["0vw", "-300vw"],
-  );
-
-  useEffect(() => {
-    return smoothProgress.on("change", (latest) => {
-      const index = Math.min(
-        Math.max(Math.round(latest * (totalSlides - 1)) + 1, 1),
-        totalSlides,
-      );
-      setActiveSlide(index);
-    });
-  }, [smoothProgress, totalSlides]);
-
-  const scrollToSlide = useCallback(
-    (index: number) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const containerTop = window.scrollY + rect.top;
-      const totalScrollable =
-        containerRef.current.offsetHeight - window.innerHeight;
-      const targetScroll =
-        containerTop + ((index - 1) / (totalSlides - 1)) * totalScrollable;
-
-      if (
-        typeof window !== "undefined" &&
-        (
-          window as unknown as {
-            __lenis?: { scrollTo: (y: number, opts?: object) => void };
-          }
-        ).__lenis
-      ) {
-        (
-          window as unknown as {
-            __lenis: { scrollTo: (y: number, opts?: object) => void };
-          }
-        ).__lenis.scrollTo(targetScroll, { duration: 1.2 });
-      } else {
-        window.scrollTo({ top: targetScroll, behavior: "smooth" });
-      }
-    },
-    [totalSlides],
-  );
-
-  const touchStartX = useRef<number | null>(null);
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(deltaX) > 50) {
-      if ((isRtl ? deltaX > 0 : deltaX < 0) && activeSlide < totalSlides) {
-        scrollToSlide(activeSlide + 1);
-      } else if ((isRtl ? deltaX < 0 : deltaX > 0) && activeSlide > 1) {
-        scrollToSlide(activeSlide - 1);
-      }
-    }
-    touchStartX.current = null;
-  };
+    x,
+    scrollToSlide,
+    handleTouchStart,
+    handleTouchEnd,
+  } = useHorizontalTrack({ totalSlides, isRtl });
 
   return (
     <section id="experience" className="relative bg-[#050505] text-textPrimary">
       {/* ── Horizontal Pin-Scroll Track (Title Slide + 3 Experience Panels) ─── */}
-      <div ref={containerRef} className="relative h-[400vh] lg:h-[420vh]">
+      <div ref={containerRef} className="relative h-[280vh] sm:h-[340vh] lg:h-[400vh]">
         <div
           dir="ltr"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between bg-[#050505]"
+          className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#050505] touch-pan-y"
         >
           {/* Subtle Ambient Radial Glow */}
           <div
@@ -125,7 +57,7 @@ export function ExperienceSection() {
             dir="ltr"
             style={{ x }}
             className={cn(
-              "flex h-full w-[400vw] flex-shrink-0",
+              "flex h-full w-[400vw] flex-shrink-0 will-change-transform",
               isRtl && "flex-row-reverse",
             )}
           >

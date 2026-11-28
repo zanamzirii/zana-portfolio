@@ -2,7 +2,8 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
+import { useHorizontalTrack } from "@/lib/useHorizontalTrack";
 import {
   Globe,
 } from "lucide-react";
@@ -367,88 +368,18 @@ function PrismPhoneCarousel({
 }
 
 export function ProjectsSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [activeSlide, setActiveSlide] = useState(1);
   const totalSlides = 4;
   const { t, dir } = useLanguage();
   const isRtl = dir === "rtl";
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 85,
-    damping: 24,
-    restDelta: 0.001,
-  });
-
-  const x = useTransform(
+  const {
+    containerRef,
+    activeSlide,
     smoothProgress,
-    [0, 1],
-    isRtl
-      ? [`-${(totalSlides - 1) * 100}vw`, "0vw"]
-      : ["0vw", `-${(totalSlides - 1) * 100}vw`],
-  );
-
-  useEffect(() => {
-    return smoothProgress.on("change", (latest) => {
-      const step = 1 / totalSlides;
-      const index = Math.min(
-        totalSlides,
-        Math.max(1, Math.floor(latest / step) + 1),
-      );
-      setActiveSlide(index);
-    });
-  }, [smoothProgress, totalSlides]);
-
-  const scrollToSlide = useCallback(
-    (index: number) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const containerTop = window.scrollY + rect.top;
-      const totalScrollable =
-        containerRef.current.offsetHeight - window.innerHeight;
-      const targetScroll =
-        containerTop + ((index - 1) / (totalSlides - 1)) * totalScrollable;
-
-      if (
-        typeof window !== "undefined" &&
-        (
-          window as unknown as {
-            __lenis?: { scrollTo: (y: number, opts?: object) => void };
-          }
-        ).__lenis
-      ) {
-        (
-          window as unknown as {
-            __lenis: { scrollTo: (y: number, opts?: object) => void };
-          }
-        ).__lenis.scrollTo(targetScroll, { duration: 1.2 });
-      } else {
-        window.scrollTo({ top: targetScroll, behavior: "smooth" });
-      }
-    },
-    [totalSlides],
-  );
-
-  const touchStartX = useRef<number | null>(null);
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(deltaX) > 50) {
-      if ((isRtl ? deltaX > 0 : deltaX < 0) && activeSlide < totalSlides) {
-        scrollToSlide(activeSlide + 1);
-      } else if ((isRtl ? deltaX < 0 : deltaX > 0) && activeSlide > 1) {
-        scrollToSlide(activeSlide - 1);
-      }
-    }
-    touchStartX.current = null;
-  };
+    x,
+    scrollToSlide,
+    handleTouchStart,
+    handleTouchEnd,
+  } = useHorizontalTrack({ totalSlides, isRtl, stepMode: "floor" });
 
   const crownBarber = siteData.projects[0];
   const bahdinanCars = siteData.projects[1];
@@ -513,12 +444,12 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="relative bg-[#050505] text-textPrimary">
       {/* ── Horizontal Pin-Scroll Track (Title Slide + 3 Real Platforms) ───── */}
-      <div ref={containerRef} className="relative h-[400vh] lg:h-[420vh]">
+      <div ref={containerRef} className="relative h-[280vh] sm:h-[340vh] lg:h-[400vh]">
         <div
           dir="ltr"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between bg-[#050505]"
+          className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#050505] touch-pan-y"
         >
           {/* Subtle Ambient Radial Glow */}
           <div
@@ -541,7 +472,7 @@ export function ProjectsSection() {
             dir="ltr"
             style={{ x }}
             className={cn(
-              "flex h-full w-[400vw] flex-shrink-0",
+              "flex h-full w-[400vw] flex-shrink-0 will-change-transform",
               isRtl && "flex-row-reverse",
             )}
           >

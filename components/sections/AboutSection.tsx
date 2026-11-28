@@ -1,105 +1,37 @@
 "use client";
 
-import { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { ExternalLink, Linkedin } from "lucide-react";
 import { siteData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { SectionCoverSlide } from "@/components/ui/SectionCoverSlide";
+import { useHorizontalTrack } from "@/lib/useHorizontalTrack";
 
 export function AboutSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [activeSlide, setActiveSlide] = useState(1);
   const totalSlides = 3; // Slide 01: Cover | Slide 02: BSc CS | Slide 03: Story & Languages
   const { t, dir } = useLanguage();
   const isRtl = dir === "rtl";
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 95,
-    damping: 24,
-    restDelta: 0.001,
-  });
-
-  // 3 slides at 100vw each -> LTR: 0vw to -200vw | RTL: -200vw to 0vw
-  const x = useTransform(
+  const {
+    containerRef,
+    activeSlide,
     smoothProgress,
-    [0, 1],
-    isRtl ? ["-200vw", "0vw"] : ["0vw", "-200vw"],
-  );
-
-  useEffect(() => {
-    return smoothProgress.on("change", (latest) => {
-      const index = Math.min(
-        Math.max(Math.round(latest * (totalSlides - 1)) + 1, 1),
-        totalSlides,
-      );
-      setActiveSlide(index);
-    });
-  }, [smoothProgress, totalSlides]);
-
-  const scrollToSlide = useCallback(
-    (index: number) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const containerTop = window.scrollY + rect.top;
-      const totalScrollable =
-        containerRef.current.offsetHeight - window.innerHeight;
-      const targetScroll =
-        containerTop + ((index - 1) / (totalSlides - 1)) * totalScrollable;
-
-      if (
-        typeof window !== "undefined" &&
-        (
-          window as unknown as {
-            __lenis?: { scrollTo: (y: number, opts?: object) => void };
-          }
-        ).__lenis
-      ) {
-        (
-          window as unknown as {
-            __lenis: { scrollTo: (y: number, opts?: object) => void };
-          }
-        ).__lenis.scrollTo(targetScroll, { duration: 1.2 });
-      } else {
-        window.scrollTo({ top: targetScroll, behavior: "smooth" });
-      }
-    },
-    [totalSlides],
-  );
-
-  const touchStartX = useRef<number | null>(null);
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(deltaX) > 50) {
-      if ((isRtl ? deltaX > 0 : deltaX < 0) && activeSlide < totalSlides) {
-        scrollToSlide(activeSlide + 1);
-      } else if ((isRtl ? deltaX < 0 : deltaX > 0) && activeSlide > 1) {
-        scrollToSlide(activeSlide - 1);
-      }
-    }
-    touchStartX.current = null;
-  };
+    x,
+    scrollToSlide,
+    handleTouchStart,
+    handleTouchEnd,
+  } = useHorizontalTrack({ totalSlides, isRtl });
 
   return (
     <section id="about" className="relative bg-[#050505] text-textPrimary">
       {/* ── Horizontal Pin-Scroll Track (Title Cover + 2 About Panels) ───── */}
-      <div ref={containerRef} className="relative h-[300vh] lg:h-[320vh]">
+      <div ref={containerRef} className="relative h-[220vh] sm:h-[260vh] lg:h-[300vh]">
         <div
           dir="ltr"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between bg-[#050505]"
+          className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#050505] touch-pan-y"
         >
           {/* Subtle Ambient Radial Glow */}
           <div
@@ -118,7 +50,7 @@ export function AboutSection() {
             dir="ltr"
             style={{ x }}
             className={cn(
-              "flex h-full w-[300vw] flex-shrink-0",
+              "flex h-full w-[300vw] flex-shrink-0 will-change-transform",
               isRtl && "flex-row-reverse",
             )}
           >

@@ -228,16 +228,16 @@ export function SkillsSection() {
 
   return (
     <section id="skills" className="relative bg-[#050505] text-textPrimary">
-      <div ref={containerRef} className="relative h-[220vh] sm:h-[260vh] lg:h-[300vh]">
+      <div ref={containerRef} className="relative h-auto lg:h-[300vh]">
         <div
           dir="ltr"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#050505] touch-pan-y"
+          className="relative h-auto lg:sticky lg:top-0 lg:h-[100dvh] w-full overflow-visible lg:overflow-hidden flex flex-col justify-between bg-[#050505]"
         >
           {/* Subtle Ambient Radial Glow */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-20"
+            className="hidden lg:block pointer-events-none absolute inset-0 opacity-20"
             style={{
               background:
                 activeSlide === 1 || activeSlide === 2
@@ -252,8 +252,8 @@ export function SkillsSection() {
             dir="ltr"
             style={{ x }}
             className={cn(
-              "flex h-full w-[300vw] flex-shrink-0 will-change-transform",
-              isRtl && "flex-row-reverse",
+              "flex w-full h-auto flex-col lg:h-full lg:w-[300vw] flex-shrink-0 lg:will-change-transform",
+              isRtl ? "lg:flex-row-reverse" : "lg:flex-row",
             )}
           >
             {/* ═══════════════════════════════════════════════════════════════
@@ -273,7 +273,7 @@ export function SkillsSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 SLIDE 02 (STACK 01): SOFTWARE ENGINEERING STACK (BLUE & AMBER)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#030b1a] via-[#02060f] to-[#010308]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#030b1a] via-[#02060f] to-[#010308]">
               {/* Desktop Architectural Corner Number */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-blue-400/80 via-sky-400/50 to-blue-400/20 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(59,130,246,0.35)]"
@@ -282,7 +282,7 @@ export function SkillsSection() {
                 01
               </div>
 
-              <div className="w-full h-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 pt-16 sm:pt-20 pb-20 flex flex-col justify-center relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 lg:py-0 flex flex-col justify-center relative z-10">
                 <div className="mb-5 sm:mb-7">
                   <div className="inline-flex items-center gap-2 mb-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-pulse" />
@@ -323,7 +323,7 @@ export function SkillsSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 SLIDE 03 (STACK 02): CREATIVE STUDIO & FIELD OPS (ROSE & EMERALD)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#04140d] via-[#05090b] to-[#020305]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#04140d] via-[#05090b] to-[#020305]">
               {/* Desktop Architectural Corner Number */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-emerald-400/80 via-teal-400/50 to-emerald-400/20 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(16,185,129,0.35)]"
@@ -332,7 +332,7 @@ export function SkillsSection() {
                 02
               </div>
 
-              <div className="w-full h-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 pt-16 sm:pt-20 pb-20 flex flex-col justify-center relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 lg:py-0 flex flex-col justify-center relative z-10">
                 <div className="mb-5 sm:mb-7">
                   <div className="inline-flex items-center gap-2 mb-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -372,7 +372,7 @@ export function SkillsSection() {
           </motion.div>
 
           {/* ── Compact Floating Pin Controller Pill ─────────────────────────── */}
-          <div dir={dir} className="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-3 sm:gap-5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-white/15 bg-black/80 backdrop-blur-2xl shadow-2xl z-30 pointer-events-auto">
+          <div dir={dir} className="hidden lg:flex absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 items-center gap-3 sm:gap-5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-white/15 bg-black/80 backdrop-blur-2xl shadow-2xl z-30 pointer-events-auto">
             <span dir="ltr" className="text-xs sm:text-sm font-mono font-bold text-white flex items-center gap-1.5">
               <span
                 className={cn(

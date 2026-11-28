@@ -67,7 +67,7 @@ export function SectionCoverSlide({
   return (
     <div
       dir={dir}
-      className="w-screen h-full flex-shrink-0 relative flex items-center justify-center overflow-hidden bg-black"
+      className="section-cover-slide w-full lg:w-screen py-20 sm:py-24 lg:py-0 lg:h-full flex-shrink-0 relative flex items-center justify-center overflow-hidden bg-black"
     >
       {/* Background Moody Workspace Image (Hidden in Light Mode via cover-bg-layer) */}
       <div className="cover-bg-layer absolute inset-0 z-0">
@@ -90,7 +90,7 @@ export function SectionCoverSlide({
       />
 
       {/* Centered Editorial Content */}
-      <div className="relative z-10 max-w-3xl mx-auto px-6 text-center flex flex-col items-center justify-center pt-14 pb-20">
+      <div className="relative z-10 max-w-3xl mx-auto px-6 text-center flex flex-col items-center justify-center lg:pt-14 lg:pb-20">
         {/* Balanced Single-Line Editorial Heading */}
         <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-black tracking-tight text-white leading-[1.14] mb-4 select-none">
           {lead}{" "}

@@ -443,17 +443,17 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" className="relative bg-[#050505] text-textPrimary">
-      {/* ── Horizontal Pin-Scroll Track (Title Slide + 3 Real Platforms) ───── */}
-      <div ref={containerRef} className="relative h-[280vh] sm:h-[340vh] lg:h-[400vh]">
+      {/* ── Vertical stack on mobile/tablet, Horizontal Pin-Scroll on desktop ── */}
+      <div ref={containerRef} className="relative h-auto lg:h-[400vh]">
         <div
           dir="ltr"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#050505] touch-pan-y"
+          className="relative h-auto lg:sticky lg:top-0 lg:h-[100dvh] w-full overflow-visible lg:overflow-hidden flex flex-col justify-between bg-[#050505]"
         >
           {/* Subtle Ambient Radial Glow */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-20"
+            className="hidden lg:block pointer-events-none absolute inset-0 opacity-20"
             style={{
               background:
                 activeSlide === 1
@@ -472,8 +472,8 @@ export function ProjectsSection() {
             dir="ltr"
             style={{ x }}
             className={cn(
-              "flex h-full w-[400vw] flex-shrink-0 will-change-transform",
-              isRtl && "flex-row-reverse",
+              "flex w-full h-auto flex-col lg:h-full lg:w-[400vw] flex-shrink-0 lg:will-change-transform",
+              isRtl ? "lg:flex-row-reverse" : "lg:flex-row",
             )}
           >
             {/* ═══════════════════════════════════════════════════════════════
@@ -493,7 +493,7 @@ export function ProjectsSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 PROJECT 01: CROWN BARBER STUDIO (GOLD / AMBER)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#120a02] via-[#080501] to-[#040200]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#120a02] via-[#080501] to-[#040200]">
               {/* Desktop Luxury Project Number (Clear & Vibrant) */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-amber-400/80 via-amber-400/50 to-amber-400/20 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(251,191,36,0.35)]"
@@ -505,7 +505,7 @@ export function ProjectsSection() {
               {/* Ambient Glow */}
               <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
 
-              <div className="w-full h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-16 pb-8 sm:pb-10 lg:pb-0 flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-3 sm:gap-4 lg:gap-12 xl:gap-16 relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 lg:pt-16 lg:pb-0 flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-6 sm:gap-8 lg:gap-12 xl:gap-16 relative z-10">
                 {/* Left: Info */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center flex-shrink-0">
                   <div className="flex items-baseline justify-between gap-3 mb-2">
@@ -606,7 +606,7 @@ export function ProjectsSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 PROJECT 02: BAHDINAN CARS (ELECTRIC BLUE / COBALT)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#030d1c] via-[#020710] to-[#010408]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#030d1c] via-[#020710] to-[#010408]">
               {/* Desktop Luxury Project Number (Clear & Vibrant) */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-blue-400/80 via-blue-400/50 to-blue-400/20 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(96,165,250,0.35)]"
@@ -618,7 +618,7 @@ export function ProjectsSection() {
               {/* Ambient Glow */}
               <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
 
-              <div className="w-full h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-16 pb-8 sm:pb-10 lg:pb-0 flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-3 sm:gap-4 lg:gap-12 xl:gap-16 relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 lg:pt-16 lg:pb-0 flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-6 sm:gap-8 lg:gap-12 xl:gap-16 relative z-10">
                 {/* Left: Info */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center flex-shrink-0">
                   <div className="flex items-baseline justify-between gap-3 mb-2">
@@ -708,7 +708,7 @@ export function ProjectsSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 PROJECT 03: TIME CAFE ZAXO (WARM BRONZE / ORANGE)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#170e04] via-[#0b0601] to-[#050300]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#170e04] via-[#0b0601] to-[#050300]">
               {/* Desktop Luxury Project Number (Clear & Vibrant) */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-orange-400/80 via-orange-400/50 to-orange-400/20 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(251,146,60,0.35)]"
@@ -720,7 +720,7 @@ export function ProjectsSection() {
               {/* Ambient Glow */}
               <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-orange-500/15 blur-3xl pointer-events-none" />
 
-              <div className="w-full h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-16 pb-8 sm:pb-10 lg:pb-0 flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-3 sm:gap-4 lg:gap-12 xl:gap-16 relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 lg:pt-16 lg:pb-0 flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-6 sm:gap-8 lg:gap-12 xl:gap-16 relative z-10">
                 {/* Left: Info */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center flex-shrink-0">
                   <div className="flex items-baseline justify-between gap-3 mb-2">
@@ -794,7 +794,7 @@ export function ProjectsSection() {
           </motion.div>
 
           {/* ── Luxury Floating Pin Controller Pill (Projects: 01 to 04) ─── */}
-          <div dir={dir} className="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-3 sm:gap-5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-white/15 bg-black/80 backdrop-blur-2xl shadow-2xl z-30 pointer-events-auto">
+          <div dir={dir} className="hidden lg:flex absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 items-center gap-3 sm:gap-5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-white/15 bg-black/80 backdrop-blur-2xl shadow-2xl z-30 pointer-events-auto">
             <span dir="ltr" className="text-xs sm:text-sm font-mono font-bold text-white flex items-center gap-1.5">
               <span
                 className={cn(

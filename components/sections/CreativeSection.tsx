@@ -294,17 +294,17 @@ export function CreativeSection() {
 
   return (
     <section id="creative" className="relative bg-[#050505] text-textPrimary">
-      {/* ── Horizontal Pin-Scroll Track (Title Slide + 3 Dedicated Craft Showrooms) ── */}
-      <div ref={containerRef} className="relative h-[280vh] sm:h-[340vh] lg:h-[400vh]">
+      {/* ── Vertical stack on mobile/tablet, Horizontal Pin-Scroll on desktop ── */}
+      <div ref={containerRef} className="relative h-auto lg:h-[400vh]">
         <div
           dir="ltr"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#050505] touch-pan-y"
+          className="relative h-auto lg:sticky lg:top-0 lg:h-[100dvh] w-full overflow-visible lg:overflow-hidden flex flex-col justify-between bg-[#050505]"
         >
           {/* Subtle Ambient Radial Glow */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-20"
+            className="hidden lg:block pointer-events-none absolute inset-0 opacity-20"
             style={{
               background:
                 activeSlide === 1 || activeSlide === 2
@@ -320,8 +320,8 @@ export function CreativeSection() {
             dir="ltr"
             style={{ x }}
             className={cn(
-              "flex h-full w-[400vw] flex-shrink-0 will-change-transform",
-              isRtl && "flex-row-reverse",
+              "flex w-full h-auto flex-col lg:h-full lg:w-[400vw] flex-shrink-0 lg:will-change-transform",
+              isRtl ? "lg:flex-row-reverse" : "lg:flex-row",
             )}
           >
             {/* ═══════════════════════════════════════════════════════════════
@@ -341,7 +341,7 @@ export function CreativeSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 SLIDE 02 (CRAFT 01): VIDEO EDITING & MOTION (CINEMA CRIMSON RED)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#160205] via-[#0d0103] to-[#050001]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#160205] via-[#0d0103] to-[#050001]">
               {/* Desktop Architectural Corner Number (Clear & Vibrant) */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-red-500/80 via-rose-500/50 to-red-500/20 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(239,68,68,0.35)]"
@@ -353,7 +353,7 @@ export function CreativeSection() {
               {/* Ambient Glow */}
               <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-red-600/15 blur-3xl pointer-events-none" />
 
-              <div className="w-full h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pt-14 sm:pt-16 lg:pt-0 pb-16 sm:pb-20 lg:pb-0 flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 lg:gap-10 xl:gap-14 relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 lg:py-0 flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 xl:gap-14 relative z-10">
                 {/* Left: Info (Clean Projects-Standard Hierarchy) */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center flex-shrink-0">
                   {/* Discipline Pill */}
@@ -540,7 +540,7 @@ export function CreativeSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 SLIDE 03 (CRAFT 02): GRAPHIC DESIGN & CAMPAIGN DECKS (GOLD / AMBER)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#160c02] via-[#090501] to-[#040200]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#160c02] via-[#090501] to-[#040200]">
               {/* Desktop Architectural Corner Number */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-8 lg:start-14 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-amber-400/60 via-amber-400/35 to-amber-400/10 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(251,191,36,0.25)]"
@@ -552,7 +552,7 @@ export function CreativeSection() {
               {/* Ambient Glow */}
               <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
 
-              <div className="w-full h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pt-14 sm:pt-16 lg:pt-0 pb-16 sm:pb-20 lg:pb-0 flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 lg:gap-10 xl:gap-14 relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 lg:py-0 flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 xl:gap-14 relative z-10">
                 {/* Left: Info */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center flex-shrink-0">
                   {/* Discipline Pill */}
@@ -784,7 +784,7 @@ export function CreativeSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 SLIDE 04 (CRAFT 03): UI/UX & DESIGN SYSTEMS (ELECTRIC BLUE)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#020b18] via-[#01060e] to-[#000205]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#020b18] via-[#01060e] to-[#000205]">
               {/* Desktop Architectural Corner Number */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-blue-400/80 via-blue-400/50 to-blue-400/20 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(96,165,250,0.35)]"
@@ -796,7 +796,7 @@ export function CreativeSection() {
               {/* Ambient Glow */}
               <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
 
-              <div className="w-full h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pt-14 sm:pt-16 lg:pt-0 pb-16 sm:pb-20 lg:pb-0 flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 lg:gap-10 xl:gap-14 relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 lg:py-0 flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 xl:gap-14 relative z-10">
                 {/* Left: Info */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center flex-shrink-0">
                   {/* Discipline Pill */}
@@ -960,7 +960,7 @@ export function CreativeSection() {
           </motion.div>
 
           {/* ── Luxury Floating Pin Controller Pill (Creative: 01 to 04) ─── */}
-          <div dir={dir} className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 sm:gap-5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-white/15 bg-black/85 backdrop-blur-2xl shadow-2xl z-30 pointer-events-auto">
+          <div dir={dir} className="hidden lg:flex absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 items-center gap-3 sm:gap-5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-white/15 bg-black/85 backdrop-blur-2xl shadow-2xl z-30 pointer-events-auto">
             <span dir="ltr" className="text-xs sm:text-sm font-mono font-bold text-white flex items-center gap-1.5">
               <span
                 className={cn(

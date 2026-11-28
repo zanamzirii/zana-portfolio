@@ -25,17 +25,17 @@ export function AboutSection() {
 
   return (
     <section id="about" className="relative bg-[#050505] text-textPrimary">
-      {/* ── Horizontal Pin-Scroll Track (Title Cover + 2 About Panels) ───── */}
-      <div ref={containerRef} className="relative h-[220vh] sm:h-[260vh] lg:h-[300vh]">
+      {/* ── Vertical stack on mobile/tablet, Horizontal Pin-Scroll on desktop ─── */}
+      <div ref={containerRef} className="relative h-auto lg:h-[300vh]">
         <div
           dir="ltr"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between bg-[#050505] touch-pan-y"
+          className="relative h-auto lg:sticky lg:top-0 lg:h-[100dvh] w-full overflow-visible lg:overflow-hidden flex flex-col justify-between bg-[#050505]"
         >
           {/* Subtle Ambient Radial Glow */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-20"
+            className="hidden lg:block pointer-events-none absolute inset-0 opacity-20"
             style={{
               background:
                 activeSlide === 1 || activeSlide === 2
@@ -50,8 +50,8 @@ export function AboutSection() {
             dir="ltr"
             style={{ x }}
             className={cn(
-              "flex h-full w-[300vw] flex-shrink-0 will-change-transform",
-              isRtl && "flex-row-reverse",
+              "flex w-full h-auto flex-col lg:h-full lg:w-[300vw] flex-shrink-0 lg:will-change-transform",
+              isRtl ? "lg:flex-row-reverse" : "lg:flex-row",
             )}
           >
             {/* ═══════════════════════════════════════════════════════════════
@@ -71,7 +71,7 @@ export function AboutSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 SLIDE 02 (ABOUT 01): ACADEMIC DEGREE & CAPSTONE (ROYAL PURPLE)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#120520] via-[#090310] to-[#05010a]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#120520] via-[#090310] to-[#05010a]">
               {/* Desktop Architectural Corner Number */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-purple-400/80 via-purple-400/50 to-purple-400/20 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(168,85,247,0.35)]"
@@ -82,7 +82,7 @@ export function AboutSection() {
 
               <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-purple-500/15 blur-3xl pointer-events-none" />
 
-              <div className="w-full h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pt-14 sm:pt-16 lg:pt-0 pb-16 sm:pb-20 lg:pb-0 flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 lg:gap-10 xl:gap-14 relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 lg:py-0 flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 xl:gap-14 relative z-10">
                 {/* Left: Info */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center flex-shrink-0">
                   <div className="inline-flex items-center gap-2 mb-2">
@@ -167,7 +167,7 @@ export function AboutSection() {
             {/* ═══════════════════════════════════════════════════════════════
                 SLIDE 03 (ABOUT 02): STORY, LANGUAGES & AVAILABILITY (SLATE / GOLD)
                ═══════════════════════════════════════════════════════════════ */}
-            <div dir={dir} className="w-screen h-full flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#0c0c14] via-[#06060a] to-[#020204]">
+            <div dir={dir} className="w-full lg:w-screen h-auto lg:h-full py-12 sm:py-16 lg:py-0 flex-shrink-0 relative overflow-hidden bg-gradient-to-br from-[#0c0c14] via-[#06060a] to-[#020204]">
               {/* Desktop Architectural Corner Number */}
               <div
                 className="hidden lg:block pointer-events-none absolute start-12 lg:start-16 top-20 lg:top-24 font-black font-mono text-7xl lg:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-amber-300/80 via-amber-400/45 to-amber-400/15 select-none tracking-tighter drop-shadow-[0_0_20px_rgba(251,191,36,0.25)]"
@@ -178,7 +178,7 @@ export function AboutSection() {
 
               <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
 
-              <div className="w-full h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pt-14 sm:pt-16 lg:pt-0 pb-16 sm:pb-20 lg:pb-0 flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 lg:gap-10 xl:gap-14 relative z-10 overflow-y-auto no-scrollbar lg:overflow-y-visible">
+              <div className="w-full lg:h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 lg:py-0 flex flex-col lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 xl:gap-14 relative z-10">
                 {/* Left: Info */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center flex-shrink-0">
                   <div className="inline-flex items-center gap-2 mb-2">
@@ -261,7 +261,7 @@ export function AboutSection() {
           </motion.div>
 
           {/* ── Compact Floating Pin Controller Pill ─────────────────────────── */}
-          <div dir={dir} className="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-3 sm:gap-5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-white/15 bg-black/80 backdrop-blur-2xl shadow-2xl z-30 pointer-events-auto">
+          <div dir={dir} className="hidden lg:flex absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 items-center gap-3 sm:gap-5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-white/15 bg-black/80 backdrop-blur-2xl shadow-2xl z-30 pointer-events-auto">
             <span dir="ltr" className="text-xs sm:text-sm font-mono font-bold text-white flex items-center gap-1.5">
               <span
                 className={cn(

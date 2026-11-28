@@ -148,9 +148,11 @@ html.light .bg-surface {
 
 /* Title cover slides (keep inner device/photo frames dark!) */
 html.light section > div > div > div > .bg-black,
+html.light .section-cover-slide,
 html.light .w-screen.bg-black {
   background-color: #f8fafc !important;
 }
+html.light .section-cover-slide > .cover-bg-layer img,
 html.light .w-screen.bg-black > .cover-bg-layer img,
 html.light .w-screen.bg-black > .absolute.inset-0 img {
   opacity: 0 !important;

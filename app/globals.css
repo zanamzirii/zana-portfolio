@@ -355,6 +355,13 @@ html.light .bg-black\/80:not(.backdrop-blur-2xl) .text-purple-300 {
 html.light .bg-black\/80:not(.backdrop-blur-2xl) .text-purple-400 {
   color: #c084fc !important;
 }
+html.light .lightbox-modal .text-white {
+  color: #ffffff !important;
+}
+html.light .lightbox-modal .text-neutral-300,
+html.light .lightbox-modal .text-neutral-400 {
+  color: #cbd5e1 !important;
+}
 
 .animate-float-icon {
   animation: floatIcon 3.5s ease-in-out infinite;

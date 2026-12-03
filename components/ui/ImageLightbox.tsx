@@ -295,7 +295,7 @@ export function ImageLightbox({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black/95 p-3 sm:p-5 backdrop-blur-2xl select-none overflow-hidden"
+          className="lightbox-modal fixed inset-0 z-50 flex flex-col items-center justify-between bg-black/95 p-3 sm:p-5 backdrop-blur-2xl select-none overflow-hidden"
         >
           {/* Subtle Ambient Radial Glow */}
           <div
@@ -451,11 +451,9 @@ export function ImageLightbox({
                           src={screenSrc}
                           alt=""
                           fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1400px"
+                          sizes="(max-width: 640px) 260px, 340px"
                           className="object-cover select-none pointer-events-none"
                           priority={i < 4}
-                          unoptimized
-                          quality={100}
                           style={{
                             imageRendering: "-webkit-optimize-contrast",
                             transform: "translateZ(0)",
@@ -504,27 +502,48 @@ export function ImageLightbox({
               </div>
             </div>
           ) : (
-            /* ── Standard Flat Mode Fallback ── */
+            /* ── Fullscreen Flat Mode (Zero-Crop Artwork Showcase) ── */
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex flex-col items-center justify-center flex-1 max-w-5xl w-full px-2"
+              className="relative flex flex-col items-center justify-center flex-1 max-w-5xl w-full px-2 sm:px-14"
             >
-              <div className="relative w-full max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-black/60 shadow-2xl backdrop-blur-md">
-                <div className="relative w-full h-[68vh]">
-                  <Image
-                    src={gallery[activeScreenIndex] || src}
-                    alt=""
-                    fill
-                    priority
-                    unoptimized
-                    className="object-contain"
-                    sizes="(max-width: 1200px) 100vw, 1200px"
-                  />
-                </div>
+              <div className="relative w-full h-[70vh] sm:h-[74vh] flex items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-black/60 shadow-2xl">
+                {hasMultiple && (
+                  <div
+                    className={cn(
+                      "absolute top-3 right-3 z-20 rounded-full bg-black/85 px-3 py-1 text-[11px] font-mono font-bold border shadow-lg",
+                      accentColor === "amber" && "text-amber-300 border-amber-500/40",
+                      accentColor === "blue" && "text-blue-300 border-blue-500/40",
+                      accentColor === "orange" && "text-orange-300 border-orange-500/40",
+                      !accentColor && "text-amber-300 border-amber-500/40",
+                    )}
+                  >
+                    {String(activeScreenIndex + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}
+                  </div>
+                )}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={gallery[activeScreenIndex] || src}
+                    initial={{ opacity: 0, scale: 0.985 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 1.01 }}
+                    transition={{ duration: 0.18, ease: "easeOut" }}
+                    className="relative w-full h-full p-2 sm:p-4"
+                  >
+                    <Image
+                      src={gallery[activeScreenIndex] || src}
+                      alt={title || "Artwork preview"}
+                      fill
+                      priority
+                      className="object-contain"
+                      sizes="(max-width: 768px) 95vw, 1100px"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </motion.div>
           )}
@@ -580,7 +599,7 @@ export function ImageLightbox({
                         src={thumbSrc}
                         alt=""
                         fill
-                        unoptimized
+                        sizes="64px"
                         className="object-cover"
                       />
                     </button>

@@ -310,7 +310,7 @@ export const translations = {
         pill: "Identity, Values & Languages",
         titleLead: "Building Beyond",
         titleAccent: "the Screen",
-        bio: "Born and based in Duhok, I believe great engineers understand both the code and the real-world operations around it — whether leading 11 field agents or shipping apps to the App Store.",
+        bio: "Born and raised in Duhok, I'm driven by turning ideas into products people actually enjoy using — combining clean software engineering, sharp visual design, and hands-on team leadership from concept to launch.",
         bullets: [
           {
             title: "Languages:",
@@ -674,7 +674,7 @@ export const translations = {
         pill: "ناسنامە، بها و زمان",
         titleLead: "ئاڤاکرن ژ دەرڤەی",
         titleAccent: "شاشەیێ ژی",
-        bio: "ل دهۆکێ ژدایکبوویمە و ل وێرێ دژیم. ئەز باوەردکەم ئەندازیارێن سەرکەفتی هەم کۆدی تێدگەهن و هەم کارێ ڕاستەقینە دگەل مرۆڤان — چ سەرکردایەتیا 11 کارمەندان بیت یان بەلاڤکرنا ئەپان ل App Store.",
+        bio: "ل دهۆکێ ژدایکبوویمە و ل وێرێ دژیم. حەزا من ئەوە بیرۆکان بکەمە بەرهەمێن ڕاستەقینە کو خەلک ب ساناهی بکاربینن — ب تێکەلکرنا ئەندازیاریا پرۆگرامان، دیزاینا جوان و سەرکردایەتیا تیمان ژ دەستپێکێ هەتا بەلاڤکرنێ.",
         bullets: [
           {
             title: "زمان:",
@@ -1038,7 +1038,7 @@ export const translations = {
         pill: "الهوية، القيم واللغات",
         titleLead: "البناء خارج",
         titleAccent: "حدود الشاشة",
-        bio: "ولدت وأقيم في دهوك، وأؤمن بأن المهندس الحقيقي يفهم الكود والعمليات الواقعية معاً — سواء في قيادة 11 موظفاً ميدانياً أو إطلاق تطبيقات على App Store.",
+        bio: "ولدت وأقيم في دهوك، وشغفي هو تحويل الأفكار إلى منتجات رقمية حقيقية يستمتع الناس باستخدامها — من خلال الجمع بين هندسة البرمجيات الدقيقة، التصميم الإبداعي، والقيادة الميدانية من الفكرة حتى الإطلاق.",
         bullets: [
           {
             title: "اللغات:",

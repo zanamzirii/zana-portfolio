@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useHorizontalTrack } from "@/lib/useHorizontalTrack";
@@ -96,6 +96,7 @@ export function CreativeSection() {
     images: string[];
     initialIndex: number;
     accentColor: "amber" | "blue" | "orange";
+    layout?: "prism" | "flat";
   }>({
     isOpen: false,
     title: "",
@@ -103,6 +104,7 @@ export function CreativeSection() {
     images: [],
     initialIndex: 0,
     accentColor: "amber",
+    layout: "prism",
   });
 
   // ── Horizontal Track Motion Bound via useHorizontalTrack ─────────────────
@@ -291,6 +293,24 @@ export function CreativeSection() {
 
   const all11UIScreens = Object.values(uiSystems).flatMap((s) => s.screens.map((item) => item.src));
   const currentUISystem = uiSystems[activeUIKey] || uiSystems["bahdinan-kiosk"];
+
+  // Preload adjacent deck & UI screen images for zero-delay slide transitions
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const deckSlides = currentDeck.slides;
+    const uiScreens = currentUISystem.screens;
+    const toPreload = [
+      deckSlides[(activeDeckSlide + 1) % deckSlides.length]?.src,
+      deckSlides[(activeDeckSlide - 1 + deckSlides.length) % deckSlides.length]?.src,
+      uiScreens[(activeUIScreenIndex + 1) % uiScreens.length]?.src,
+      uiScreens[(activeUIScreenIndex - 1 + uiScreens.length) % uiScreens.length]?.src,
+    ].filter(Boolean) as string[];
+
+    toPreload.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, [activeDeckSlide, activeUIScreenIndex, currentDeck.slides, currentUISystem.screens]);
 
   return (
     <section id="creative" className="relative bg-[#050505] text-textPrimary">
@@ -629,6 +649,7 @@ export function CreativeSection() {
                           images: all27GraphicSlides,
                           initialIndex: 0,
                           accentColor: "amber",
+                          layout: "flat",
                         })
                       }
                       className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold text-xs sm:text-sm hover:scale-105 transition-all shadow-lg shadow-amber-500/25 active:scale-95"
@@ -662,17 +683,29 @@ export function CreativeSection() {
                           images: currentDeck.slides.map((s) => s.src),
                           initialIndex: activeDeckSlide,
                           accentColor: "amber",
+                          layout: "flat",
                         })
                       }
                       className="relative w-full h-full cursor-zoom-in rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center bg-black/40"
                     >
-                      <Image
-                        src={currentDeck.slides[activeDeckSlide]?.src || ""}
-                        alt={currentDeck.slides[activeDeckSlide]?.caption || ""}
-                        fill
-                        unoptimized
-                        className="object-contain"
-                      />
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={currentDeck.slides[activeDeckSlide]?.src}
+                          initial={{ opacity: 0, scale: 0.985 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 1.01 }}
+                          transition={{ duration: 0.18, ease: "easeOut" }}
+                          className="relative w-full h-full"
+                        >
+                          <Image
+                            src={currentDeck.slides[activeDeckSlide]?.src || ""}
+                            alt={currentDeck.slides[activeDeckSlide]?.caption || ""}
+                            fill
+                            sizes="(max-width: 640px) 320px, 420px"
+                            className="object-contain"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
                     </div>
 
                     {/* Top Info Bar */}
@@ -899,17 +932,29 @@ export function CreativeSection() {
                           images: currentUISystem.screens.map((s) => s.src),
                           initialIndex: activeUIScreenIndex,
                           accentColor: "blue",
+                          layout: "prism",
                         })
                       }
                       className="relative w-full h-full cursor-zoom-in rounded-[1.65rem] sm:rounded-[2rem] overflow-hidden bg-black flex items-center justify-center"
                     >
-                      <Image
-                        src={currentUISystem.screens[activeUIScreenIndex]?.src || ""}
-                        alt={currentUISystem.screens[activeUIScreenIndex]?.title || ""}
-                        fill
-                        unoptimized
-                        className="object-contain"
-                      />
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={currentUISystem.screens[activeUIScreenIndex]?.src}
+                          initial={{ opacity: 0, scale: 0.985 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 1.01 }}
+                          transition={{ duration: 0.18, ease: "easeOut" }}
+                          className="relative w-full h-full"
+                        >
+                          <Image
+                            src={currentUISystem.screens[activeUIScreenIndex]?.src || ""}
+                            alt={currentUISystem.screens[activeUIScreenIndex]?.title || ""}
+                            fill
+                            sizes="(max-width: 640px) 240px, 280px"
+                            className="object-contain"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
                     </div>
                   </div>
 
@@ -1119,7 +1164,7 @@ export function CreativeSection() {
         subtitle={lightboxState.subtitle}
         images={lightboxState.images}
         initialIndex={lightboxState.initialIndex}
-        layout="prism"
+        layout={lightboxState.layout || "prism"}
         accentColor={lightboxState.accentColor}
       />
     </section>

@@ -448,6 +448,8 @@ export function CreativeSection() {
                       <video
                         key={commercialVideos[selectedVideoIndex]?.videoUrl}
                         src={commercialVideos[selectedVideoIndex]?.videoUrl}
+                        poster={commercialVideos[selectedVideoIndex]?.poster}
+                        preload="metadata"
                         playsInline
                         muted
                         autoPlay
@@ -1054,6 +1056,8 @@ export function CreativeSection() {
                 <video
                   key={commercialVideos[selectedVideoIndex]?.videoUrl}
                   src={commercialVideos[selectedVideoIndex]?.videoUrl}
+                  poster={commercialVideos[selectedVideoIndex]?.poster}
+                  preload="metadata"
                   controls
                   autoPlay
                   playsInline

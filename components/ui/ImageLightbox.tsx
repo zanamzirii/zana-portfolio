@@ -123,32 +123,26 @@ export function ImageLightbox({
     const startIdx =
       initialIndex >= 0 && initialIndex < gallery.length ? initialIndex : 0;
 
-    if (isPrismMode) {
-      const targetAngle = -startIdx * angleStep;
-      currentAngleRef.current = targetAngle;
-      setCurrentAngle(targetAngle);
-      if (columnRef.current) {
-        columnRef.current.style.transition = "none";
-        columnRef.current.style.transform = `rotateY(${targetAngle}deg)`;
-      }
+    const targetAngle = -startIdx * angleStep;
+    currentAngleRef.current = targetAngle;
+    setCurrentAngle(targetAngle);
+    if (isPrismMode && columnRef.current) {
+      columnRef.current.style.transition = "none";
+      columnRef.current.style.transform = `rotateY(${targetAngle}deg)`;
     }
   }, [isOpen, initialIndex, isPrismMode, angleStep, gallery.length]);
 
   // Next face: exactly 1 step forward (1-2-3-4-1-2-3-4 continuously)
   const nextFace = useCallback(() => {
-    if (isPrismMode) {
-      const nextAngle = currentAngleRef.current - angleStep;
-      spinToAngle(nextAngle);
-    }
-  }, [isPrismMode, angleStep, spinToAngle]);
+    const nextAngle = currentAngleRef.current - angleStep;
+    spinToAngle(nextAngle);
+  }, [angleStep, spinToAngle]);
 
   // Prev face: exactly 1 step backward (4-3-2-1-4-3-2-1 continuously)
   const prevFace = useCallback(() => {
-    if (isPrismMode) {
-      const prevAngle = currentAngleRef.current + angleStep;
-      spinToAngle(prevAngle);
-    }
-  }, [isPrismMode, angleStep, spinToAngle]);
+    const prevAngle = currentAngleRef.current + angleStep;
+    spinToAngle(prevAngle);
+  }, [angleStep, spinToAngle]);
 
   // Spin directly to a thumbnail screen (shortest path)
   const spinToScreen = useCallback(
@@ -474,6 +468,7 @@ export function ImageLightbox({
                           <>
                             <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/[0.06] to-white/20 pointer-events-none" />
                             <div
+                              dir="ltr"
                               className={cn(
                                 "absolute top-2.5 right-2.5 z-20 flex items-center rounded-full bg-black/90 backdrop-blur-md px-2.5 py-0.5 text-[10px] sm:text-[11px] font-mono font-bold tracking-wider border pointer-events-none shadow-lg",
                                 accentColor === "amber" &&
@@ -514,6 +509,7 @@ export function ImageLightbox({
               <div className="relative w-full h-[70vh] sm:h-[74vh] flex items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-black/60 shadow-2xl">
                 {hasMultiple && (
                   <div
+                    dir="ltr"
                     className={cn(
                       "absolute top-3 right-3 z-20 rounded-full bg-black/85 px-3 py-1 text-[11px] font-mono font-bold border shadow-lg",
                       accentColor === "amber" && "text-amber-300 border-amber-500/40",
